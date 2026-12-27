@@ -158,21 +158,5 @@ document.querySelectorAll(".lc").forEach(function(b){b.onclick=function(){if($("
 document.addEventListener("click",function(e){var a=e.target.closest("[data-q]");if(!a)return;var f=$("qf"),price=a.dataset.src==="Pricing";f.elements["Services Required"].value=a.dataset.q;f.elements["Enquiry Type"].value=price?"Pricing":"Quotation";f.elements["Lead Source"].value=a.dataset.src});
 addEventListener("hashchange",function(){if(location.hash!=="#contact")scrollTo(0,0)});
 $("open").addEventListener("click",function(){var shut=$("chat").hidden;$("open").hidden=shut;$("open").textContent="Close chat";$("wab").hidden=!shut});
-  <script>
-const VTX_URL = "https://script.google.com/macros/s/AKfycbz0QqXaPoDvwpobh2jPJWJk2UdxrTYQngxoJBuqrfSm0TkK7_f3MRZL1lqRCG0qiiL0/exec";
-
-document.addEventListener("submit", function (ev) {
-  const form = ev.target, data = {};
-  Array.from(form.elements).forEach(function (el, i) {
-    if (["submit", "button", "password"].includes(el.type)) return;
-    if (["checkbox", "radio"].includes(el.type) && !el.checked) return;
-    data[el.name || el.id || el.placeholder || "field" + i] = el.value;
-  });
-  const text = Object.values(data).join(" ");
-  data.formType = /chat/i.test(form.id + form.className) ? "Chat"
-    : /demo/i.test(text) ? "Demo"
-    : /service|support/i.test(text) ? "Service" : "Contact";
-  fetch(VTX_URL, {method: "POST", mode: "no-cors", body: JSON.stringify(data)});
-}, true);
 </script>
 </body></html>
